@@ -21,7 +21,6 @@ input:focus,textarea:focus{border-color:#1877f2}
 .hint{font-size:12px;color:#666;margin-top:4px}
 .paste-box{background:#fffbe6;border:1px dashed #e6c200;border-radius:10px;padding:12px}
 #status{margin-top:12px;font-size:13px;text-align:center;font-weight:bold}
-.ok{color:green}.err{color:red}
 .row{display:flex;gap:10px}.row>div{flex:1}
 </style>
 </head>
@@ -30,8 +29,8 @@ input:focus,textarea:focus{border-color:#1877f2}
 <div class="header"><h2>FORM 1</h2><p>Isi data sesuai TikTok - Paste otomatis</p></div>
 <div class="body">
 <a class="btn-tiktok" id="btnApp" href="#">▶ BUKA APLIKASI TIKTOK</a>
-<a class="btn-web" href="https://www.tiktok.com/" target="_blank">Buka di Web TikTok (jika tidak ada aplikasi)</a>
-<p class="hint">Tombol hitam langsung masuk aplikasi, tidak perlu login ulang di Chrome.</p>
+<a class="btn-web" id="btnWeb" href="https://www.tiktok.com/" target="_blank">Buka di Web TikTok</a>
+<p class="hint" id="linkInfo">Mengambil link dari Sheet...</p>
 <label>Paste Data (dari TikTok / WA)</label>
 <div class="paste-box">
 <textarea id="pasteArea" rows="4" placeholder="Paste disini, contoh:
@@ -64,17 +63,47 @@ KODE123
 </div>
 </div>
 <script>
+var SHEET_ID = '10HdBnjrW9OB0TiCqN8g13AFxGxmdwAYV0ksc8-k0cko';
 var API_URL = '';
+var currentTikTokUrl = 'https://www.tiktok.com/';
 var btnApp = document.getElementById('btnApp');
+var btnWeb = document.getElementById('btnWeb');
+function setTikTokButton(url){
+currentTikTokUrl = url;
+btnWeb.href = url;
 var isAndroid = /Android/i.test(navigator.userAgent);
 var isIOS = /iPhone|iPad/i.test(navigator.userAgent);
 if(isAndroid){
-btnApp.href = 'intent://#Intent;scheme=snssdk1128;package=com.zhiliaoapp.musically;S.browser_fallback_url=https%3A%2F%2Fwww.tiktok.com%2F;end';
+var clean = url.replace(/^https?:\/\//,'');
+btnApp.href = 'intent://' + clean + '#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
 } else if(isIOS){
-btnApp.href = 'tiktok://';
+if(url.indexOf('tiktok.com') > -1){
+btnApp.href = url.replace('https://www.tiktok.com','tiktok://').replace('https://vt.tiktok.com','tiktok://');
 } else {
-btnApp.href = 'https://www.tiktok.com/';
+btnApp.href = 'tiktok://';
 }
+} else {
+btnApp.href = url;
+}
+document.getElementById('linkInfo').textContent = 'Link aktif dari Sheet: ' + url;
+}
+fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=Link&range=A2')
+.then(function(r){ return r.text(); })
+.then(function(t){
+var json = JSON.parse(t.substring(t.indexOf('{'), t.lastIndexOf('}')+1));
+var val = '';
+try{ val = json.table.rows[0].c[0].v; }catch(e){}
+if(val && val.indexOf('http') > -1){
+setTikTokButton(val.trim());
+} else {
+setTikTokButton(currentTikTokUrl);
+document.getElementById('linkInfo').textContent = 'A2 kosong, pakai link default';
+}
+})
+.catch(function(){
+setTikTokButton(currentTikTokUrl);
+document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet, cek Share Sheet ke Anyone with link';
+});
 document.getElementById('pasteArea').addEventListener('input', function(){
 var txt = this.value;
 if(!txt) return;
