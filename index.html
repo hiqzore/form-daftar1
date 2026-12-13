@@ -33,8 +33,8 @@ input:focus,textarea:focus{border-color:#1877f2}
 <p class="hint" id="linkInfo">Mengambil link dari Sheet...</p>
 <label>Paste Data</label>
 <div class="paste-box"><textarea id="pasteArea" rows="4" placeholder="Paste disini, contoh:
-Rina
-KODE123
+Nama pengguna: @zohananditiyas
+Kode undangan: CQZRTG
 15 Des 26 || 14.21"></textarea><p class="hint">Paste -> Nama, Kode, Tanggal otomatis terisi. Tanpa @.</p></div>
 <label>Nama Lengkap</label><input id="nama" placeholder="Nama tanpa @">
 <label>Kode</label><input id="kode" placeholder="Kode">
@@ -64,40 +64,35 @@ setTimeout(function(){ window.location.href = btnApp.href; }, 800);
 return false;
 };
 } else if(isIOS){
-if(url.indexOf('tiktok.com') > -1){
-btnApp.href = url.replace('https://www.tiktok.com','tiktok://').replace('https://vt.tiktok.com','tiktok://');
-} else { btnApp.href = 'tiktok://'; }
+if(url.indexOf('tiktok.com') > -1){ btnApp.href = url.replace('https://www.tiktok.com','tiktok://').replace('https://vt.tiktok.com','tiktok://'); }
+else { btnApp.href = 'tiktok://'; }
 } else { btnApp.href = url; }
 document.getElementById('linkInfo').textContent = 'Link aktif dari Sheet: ' + url;
 }
 fetch(API_URL)
 .then(function(r){ return r.json(); })
-.then(function(d){
-if(d.link && d.link.indexOf('http') > -1){ setTikTokButton(d.link.trim()); }
-else { document.getElementById('linkInfo').textContent = 'A2 kosong'; }
-})
+.then(function(d){ if(d.link && d.link.indexOf('http') > -1){ setTikTokButton(d.link.trim()); } else { document.getElementById('linkInfo').textContent = 'A2 kosong'; } })
 .catch(function(){ document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet'; });
 document.getElementById('pasteArea').addEventListener('input', function(){
 var txt = this.value;
 if(!txt) return;
-var lines = txt.split(/\n/).map(function(s){return s.trim().replace(/^@+/,'')}).filter(Boolean);
-var dateRe = /(\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{2,4}.*)/i;
-var dateLine = '';
-var rest = [];
-lines.forEach(function(l){
-if(dateRe.test(l) && !dateLine){ dateLine = l; }
-else rest.push(l);
-});
-if(dateLine){
-var m = dateLine.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+(\d{2,4})\s*(?:\|\|\s*(\d{1,2}[.:]\d{2}))?/i);
-if(m){
-var yy = m[3].length===4 ? m[3].slice(2) : m[3];
-var jam = m[4] ? m[4] : '';
-document.getElementById('berlaku').value = m[1] + ' ' + m[2] + ' ' + yy + (jam ? ' || ' + jam : '');
-} else { document.getElementById('berlaku').value = dateLine; }
+var mDate = txt.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+(\d{2,4})\s*(?:\|\|\s*(\d{1,2}[.:]\d{2}))?/i);
+if(mDate){
+var yy = mDate[3].length===4 ? mDate[3].slice(2) : mDate[3];
+var jam = mDate[4] ? mDate[4] : '';
+document.getElementById('berlaku').value = mDate[1] + ' ' + mDate[2] + ' ' + yy + (jam ? ' || ' + jam : '');
 }
-if(rest[0]) document.getElementById('nama').value = rest[0];
-if(rest[1]) document.getElementById('kode').value = rest[1];
+var mNama = txt.match(/Nama\s*(pengguna)?\s*[:\-]\s*@?([A-Za-z0-9._]+)/i);
+var mKode = txt.match(/Kode\s*(undangan)?\s*[:\-]\s*([A-Za-z0-9]+)/i);
+if(mNama){ document.getElementById('nama').value = mNama[2]; }
+if(mKode){ document.getElementById('kode').value = mKode[2]; }
+if(!mNama && !mKode){
+var lines = txt.split(/\n/).map(function(s){return s.trim().replace(/^@+/,'')}).filter(Boolean);
+var rest = [];
+lines.forEach(function(l){ if(!/(\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des))/i.test(l)) rest.push(l); });
+if(rest[0]) document.getElementById('nama').value = rest[0].replace(/^(Nama|Kode).*?:\s*/i,'').replace(/^@/,'');
+if(rest[1]) document.getElementById('kode').value = rest[1].replace(/^(Nama|Kode).*?:\s*/i,'');
+}
 var waMatch = txt.match(/(08\d{8,12}|62\d{9,13})/);
 if(waMatch) document.getElementById('wa').value = waMatch[0];
 });
