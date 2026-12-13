@@ -44,8 +44,7 @@ KODE123
 <button class="btn-submit" id="submitBtn">SUBMIT</button><div id="status"></div>
 </div></div>
 <script>
-var SHEET_ID = '10HdBnjrW9OB0TiCqN8g13AFxGxmdwAYV0ksc8-k0cko';
-var API_URL = '';
+var API_URL = 'PASTE_LINK_EXEC_KAMU_DI_SINI';
 var currentTikTokUrl = 'https://www.tiktok.com/';
 var btnApp = document.getElementById('btnApp');
 var btnWeb = document.getElementById('btnWeb');
@@ -67,24 +66,17 @@ return false;
 } else if(isIOS){
 if(url.indexOf('tiktok.com') > -1){
 btnApp.href = url.replace('https://www.tiktok.com','tiktok://').replace('https://vt.tiktok.com','tiktok://');
-} else {
-btnApp.href = 'tiktok://';
-}
-} else {
-btnApp.href = url;
-}
+} else { btnApp.href = 'tiktok://'; }
+} else { btnApp.href = url; }
 document.getElementById('linkInfo').textContent = 'Link aktif dari Sheet: ' + url;
 }
-fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=Link&range=A2')
-.then(function(r){ return r.text(); })
-.then(function(t){
-var json = JSON.parse(t.substring(t.indexOf('{'), t.lastIndexOf('}')+1));
-var val = '';
-try{ val = json.table.rows[0].c[0].v; }catch(e){}
-if(val && val.indexOf('http') > -1){ setTikTokButton(val.trim()); }
-else { setTikTokButton(currentTikTokUrl); }
+fetch(API_URL)
+.then(function(r){ return r.json(); })
+.then(function(d){
+if(d.link && d.link.indexOf('http') > -1){ setTikTokButton(d.link.trim()); }
+else { document.getElementById('linkInfo').textContent = 'A2 kosong'; }
 })
-.catch(function(){ setTikTokButton(currentTikTokUrl); document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet'; });
+.catch(function(){ document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet'; });
 document.getElementById('pasteArea').addEventListener('input', function(){
 var txt = this.value;
 if(!txt) return;
@@ -102,9 +94,7 @@ if(m){
 var yy = m[3].length===4 ? m[3].slice(2) : m[3];
 var jam = m[4] ? m[4] : '';
 document.getElementById('berlaku').value = m[1] + ' ' + m[2] + ' ' + yy + (jam ? ' || ' + jam : '');
-} else {
-document.getElementById('berlaku').value = dateLine;
-}
+} else { document.getElementById('berlaku').value = dateLine; }
 }
 if(rest[0]) document.getElementById('nama').value = rest[0];
 if(rest[1]) document.getElementById('kode').value = rest[1];
@@ -131,11 +121,6 @@ if(!nama || !kode || !berlaku){ status.textContent='❌ Nama, Kode, Berlaku Hing
 if(!wa || wa.length<10){ status.textContent='❌ No WA tidak valid'; status.style.color='red'; return; }
 if(!umur){ status.textContent='❌ Umur wajib diisi'; status.style.color='red'; return; }
 var data = {nama:nama, kode:kode, berlaku:berlaku, wa:wa, umur:umur, catatan:catatan, waktu:new Date().toLocaleString('id-ID')};
-if(!API_URL){
-status.textContent='✓ Preview: Data Valid'; status.style.color='green';
-alert('PREVIEW:\nNama: '+nama+'\nKode: '+kode+'\nBerlaku: '+berlaku+'\nWA: '+wa+'\nUmur: '+umur);
-return;
-}
 this.disabled=true; this.textContent='Mengirim...';
 var self=this;
 fetch(API_URL,{method:'POST', body: JSON.stringify(data)})
