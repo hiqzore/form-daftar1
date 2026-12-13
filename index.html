@@ -30,7 +30,7 @@ input.locked{background:#f1f3f5;color:#333;cursor:not-allowed}
 <div class="body">
 <a class="btn-tiktok" id="btnApp" href="#">▶ BUKA APLIKASI TIKTOK</a>
 <a class="btn-web" id="btnWeb" href="https://www.tiktok.com/" target="_blank">Buka di Web TikTok</a>
-<p class="hint" id="linkInfo">Mengambil link dari Sheet...</p>
+<p class="hint" id="linkInfo">Mengambil link dari Sheet Link (gid=0)...</p>
 <label>Paste Data</label>
 <div class="paste-box"><textarea id="pasteArea" rows="3" placeholder="Paste disini, contoh:
 Nama pengguna: @zohananditiyas
@@ -58,9 +58,10 @@ var code = clean.split('/').filter(Boolean).pop();
 btnApp.href = 'intent://' + clean + '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;component=com.zhiliaoapp.musically/com.ss.android.ugc.aweme.main.MainActivity;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
 btnApp.onclick = function(e){ e.preventDefault(); window.location.href = 'snssdk1128://aweme/detail/' + code; setTimeout(function(){ window.location.href = btnApp.href; }, 800); return false; };
 } else { btnApp.href = url; }
-document.getElementById('linkInfo').textContent = 'Link aktif dari Sheet: ' + url;
+document.getElementById('linkInfo').textContent = 'Link aktif dari Sheet Link: ' + url;
 }
-fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=28989557&v=' + Date.now())
+// AMBIL LINK DARI TAB LINK gid=0, CELL A2
+fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=0&v=' + Date.now())
 .then(function(r){ return r.text(); })
 .then(function(t){
 var lines = t.split('\n');
@@ -70,9 +71,9 @@ var m = lines[i].match(/https?:\/\/[^\s",]+/);
 if(m){ link = m[0].replace(/["\r]/g,''); break; }
 }
 if(link){ setTikTokButton(link); }
-else { document.getElementById('linkInfo').textContent = 'A2 kosong - cek Sheet Link'; }
+else { document.getElementById('linkInfo').textContent = 'A2 di tab Link kosong'; }
 })
-.catch(function(){ document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet'; });
+.catch(function(){ document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet Link'; });
 function parsePaste(txt){
 if(!txt) return;
 var mNama = txt.match(/Nama\s*(pengguna)?\s*[:\-]\s*@?([A-Za-z0-9._]+)/i);
@@ -106,7 +107,8 @@ var catatan = document.getElementById('catatan').value.trim();
 var status = document.getElementById('status');
 if(!wa || wa.length<10){ status.textContent='❌ No WA tidak valid'; status.style.color='red'; return; }
 if(!umur){ status.textContent='❌ Umur wajib diisi'; status.style.color='red'; return; }
-var data = {nama:nama, kode:kode, berlaku:'', wa:wa, umur:umur, catatan:catatan, waktu:new Date().toLocaleString('id-ID')};
+// Kirim ke tab data gid=28989557 lewat Apps Script
+var data = {nama:nama, kode:kode, wa:wa, umur:umur, catatan:catatan, waktu:new Date().toLocaleString('id-ID')};
 this.disabled=true; this.textContent='Mengirim...';
 var self=this;
 fetch(API_URL,{method:'POST', mode:'no-cors', body: JSON.stringify(data)})
