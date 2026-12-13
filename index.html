@@ -60,7 +60,7 @@ btnApp.onclick = function(e){ e.preventDefault(); window.location.href = 'snssdk
 } else { btnApp.href = url; }
 document.getElementById('linkInfo').textContent = 'Link aktif dari Sheet: ' + url;
 }
-fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=0&v=' + Date.now())
+fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=28989557&v=' + Date.now())
 .then(function(r){ return r.text(); })
 .then(function(t){
 var lines = t.split('\n');
