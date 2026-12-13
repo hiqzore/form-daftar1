@@ -48,6 +48,8 @@ var API_URL = 'PASTE_LINK_EXEC_KAMU_DI_SINI';
 var currentTikTokUrl = 'https://www.tiktok.com/';
 var btnApp = document.getElementById('btnApp');
 var btnWeb = document.getElementById('btnWeb');
+function cleanNama(v){ return v.trim().replace(/^(Nama\s*(pengguna)?\s*[:\-]\s*)/i,'').replace(/^@+/,'').trim(); }
+function cleanKode(v){ return v.trim().replace(/^(Kode\s*(undangan)?\s*[:\-]\s*)/i,'').trim(); }
 function setTikTokButton(url){
 currentTikTokUrl = url;
 btnWeb.href = url;
@@ -90,8 +92,8 @@ if(!mNama && !mKode){
 var lines = txt.split(/\n/).map(function(s){return s.trim().replace(/^@+/,'')}).filter(Boolean);
 var rest = [];
 lines.forEach(function(l){ if(!/(\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des))/i.test(l)) rest.push(l); });
-if(rest[0]) document.getElementById('nama').value = rest[0].replace(/^(Nama|Kode).*?:\s*/i,'').replace(/^@/,'');
-if(rest[1]) document.getElementById('kode').value = rest[1].replace(/^(Nama|Kode).*?:\s*/i,'');
+if(rest[0]) document.getElementById('nama').value = cleanNama(rest[0]);
+if(rest[1]) document.getElementById('kode').value = cleanKode(rest[1]);
 }
 var waMatch = txt.match(/(08\d{8,12}|62\d{9,13})/);
 if(waMatch) document.getElementById('wa').value = waMatch[0];
@@ -105,13 +107,15 @@ else if(v.length>=10){ hint.textContent='✓ WA Valid'; hint.style.color='green'
 else hint.textContent='';
 });
 document.getElementById('submitBtn').addEventListener('click', function(){
-var nama = document.getElementById('nama').value.trim().replace(/^@+/,'');
-var kode = document.getElementById('kode').value.trim();
+var nama = cleanNama(document.getElementById('nama').value);
+var kode = cleanKode(document.getElementById('kode').value);
 var berlaku = document.getElementById('berlaku').value.trim();
 var wa = document.getElementById('wa').value.trim();
 var umur = document.getElementById('umur').value.trim();
 var catatan = document.getElementById('catatan').value.trim();
 var status = document.getElementById('status');
+document.getElementById('nama').value = nama;
+document.getElementById('kode').value = kode;
 if(!nama || !kode || !berlaku){ status.textContent='❌ Nama, Kode, Berlaku Hingga wajib diisi'; status.style.color='red'; return; }
 if(!wa || wa.length<10){ status.textContent='❌ No WA tidak valid'; status.style.color='red'; return; }
 if(!umur){ status.textContent='❌ Umur wajib diisi'; status.style.color='red'; return; }
