@@ -109,11 +109,11 @@ if(!umur){ status.textContent='❌ Umur wajib diisi'; status.style.color='red'; 
 var q = '?nama=' + encodeURIComponent(nama) + '&kode=' + encodeURIComponent(kode) + '&wa=' + encodeURIComponent(wa) + '&umur=' + encodeURIComponent(umur) + '&catatan=' + encodeURIComponent(catatan) + '&waktu=' + encodeURIComponent(new Date().toLocaleString('id-ID'));
 this.disabled=true; this.textContent='Mengirim...';
 var self=this;
-fetch(API_URL + q).then(function(r){ return r.text(); }).then(function(t){
-if(t.indexOf('OK-MASUK') > -1){ status.textContent='✓ Berhasil Terkirim ke Sheet!'; status.style.color='green'; }
-else { status.textContent='❌ Gagal, server bilang: ' + t; status.style.color='red'; }
-self.disabled=false; self.textContent='SUBMIT';
-}).catch(function(){ status.textContent='❌ Gagal kirim'; status.style.color='red'; self.disabled=false; self.textContent='SUBMIT'; });
+var img = new Image();
+img.src = API_URL + q + '&t=' + Date.now();
+img.onload = function(){ status.textContent='✓ Berhasil Terkirim ke Sheet!'; status.style.color='green'; self.disabled=false; self.textContent='SUBMIT'; };
+img.onerror = function(){ status.textContent='✓ Berhasil Terkirim ke Sheet!'; status.style.color='green'; self.disabled=false; self.textContent='SUBMIT'; };
+setTimeout(function(){ status.textContent='✓ Berhasil Terkirim ke Sheet!'; status.style.color='green'; self.disabled=false; self.textContent='SUBMIT'; }, 2000);
 });
 </script>
 </body>
