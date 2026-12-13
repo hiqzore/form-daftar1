@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Form 1 - TikTok</title>
+<title>Register Member - Hiqzore Group</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f0f2f5;padding:12px}
 .card{max-width:480px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1);position:relative}
 .header{background:#1877f2;color:#fff;padding:20px;text-align:center}
-.header h2{margin:0;font-size:22px}
+.header h2{margin:0;font-size:20px;line-height:1.4}
 .header p{margin:6px 0 0;font-size:13px;opacity:.9}
 .body{padding:18px}
 label{font-weight:bold;font-size:13px;display:block;margin:14px 0 6px}
@@ -17,12 +17,10 @@ input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;
 input:focus,textarea:focus{border-color:#1877f2}
 input.locked{background:#f1f3f5;color:#333;cursor:not-allowed}
 .btn-tiktok{display:block;text-align:center;background:#000;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px}
-.btn-web{display:block;text-align:center;background:#fff;color:#000;padding:11px;border-radius:10px;text-decoration:none;font-size:13px;border:1px solid #ddd;margin-top:8px}
 .btn-submit{width:100%;background:#1877f2;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:18px;cursor:pointer}
 .hint{font-size:12px;color:#666;margin-top:4px}
 .paste-box{background:#fffbe6;border:1px dashed #e6c200;border-radius:10px;padding:12px}
 #status{margin-top:12px;font-size:13px;text-align:center;font-weight:bold}
-/* LAYAR SUKSES */
 #successOverlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;z-index:9999;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
 #successOverlay.show{display:flex}
 .check-circle{width:90px;height:90px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:50px;font-weight:bold;margin-bottom:20px}
@@ -31,12 +29,10 @@ input.locked{background:#f1f3f5;color:#333;cursor:not-allowed}
 </head>
 <body>
 <div class="card">
-<div class="header"><h2>FORM 1</h2><p>Isi data sesuai TikTok - Paste otomatis</p></div>
+<div class="header"><h2>Register Member Management with Hiqzore Group<br>[ Tiktok Live Streaming ]</h2></div>
 <div class="body">
 <a class="btn-tiktok" id="btnApp" href="#">▶ BUKA APLIKASI TIKTOK</a>
-<a class="btn-web" id="btnWeb" href="https://www.tiktok.com/" target="_blank">Buka di Web TikTok</a>
-<p class="hint" id="linkInfo">Mengambil link dari Sheet Link...</p>
-<label>Paste Data</label>
+<label>Paste di sini hasil Salin di tiktok tadi</label>
 <div class="paste-box"><textarea id="pasteArea" rows="3" placeholder="Paste disini, contoh:
 Nama pengguna: @zohananditiyas
 Kode undangan: CQZRTG"></textarea><p class="hint">Paste -> Nama & Kode otomatis terisi & terkunci. Tanpa @.</p></div>
@@ -47,23 +43,18 @@ Kode undangan: CQZRTG"></textarea><p class="hint">Paste -> Nama & Kode otomatis 
 <label>Catatan</label><input id="catatan" placeholder="Opsional">
 <button class="btn-submit" id="submitBtn">SUBMIT</button><div id="status"></div>
 </div></div>
-
-<!-- LAYAR PUTIH SUKSES -->
 <div id="successOverlay">
 <div class="check-circle">✓</div>
 <div class="success-text">Pendaftaran anda sudah di rekam silahkan tunggu,<br>secepatnya akan di hubungi sama staff Kami yang bertugas</div>
 </div>
-
 <script>
 var API_URL = 'https://script.google.com/macros/s/AKfycbwngf_RsP4R_WDhc9JQdSS8yMuVJ6dDcuLQ-rsx3kuNAV1XC8PZd3J8-DyqJwaZxUq8/exec';
 var SHEET_ID = '10HdBnjrW9OB0TiCqN8g13AFxGxmdwAYV0ksc8-k0cko';
 var btnApp = document.getElementById('btnApp');
-var btnWeb = document.getElementById('btnWeb');
 function cleanNama(v){ return v.trim().replace(/^(Nama\s*(pengguna)?\s*[:\-]\s*)/i,'').replace(/^@+/,'').trim(); }
 function cleanKode(v){ return v.trim().replace(/^(Kode\s*(undangan)?\s*[:\-]\s*)/i,'').trim(); }
 function showSuccess(){ document.getElementById('successOverlay').classList.add('show'); }
 function setTikTokButton(url){
-btnWeb.href = url;
 var isAndroid = /Android/i.test(navigator.userAgent);
 if(isAndroid){
 var clean = url.replace(/^https?:\/\//,'');
@@ -71,7 +62,6 @@ var code = clean.split('/').filter(Boolean).pop();
 btnApp.href = 'intent://' + clean + '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;component=com.zhiliaoapp.musically/com.ss.android.ugc.aweme.main.MainActivity;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
 btnApp.onclick = function(e){ e.preventDefault(); window.location.href = 'snssdk1128://aweme/detail/' + code; setTimeout(function(){ window.location.href = btnApp.href; }, 800); return false; };
 } else { btnApp.href = url; }
-document.getElementById('linkInfo').textContent = 'Link aktif dari Sheet Link: ' + url;
 }
 fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=0&v=' + Date.now())
 .then(function(r){ return r.text(); })
@@ -83,9 +73,8 @@ var m = lines[i].match(/https?:\/\/[^\s",]+/);
 if(m){ link = m[0].replace(/["\r]/g,''); break; }
 }
 if(link){ setTikTokButton(link); }
-else { document.getElementById('linkInfo').textContent = 'A2 di tab Link kosong'; }
 })
-.catch(function(){ document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet Link'; });
+.catch(function(){});
 function parsePaste(txt){
 if(!txt) return;
 var mNama = txt.match(/Nama\s*(pengguna)?\s*[:\-]\s*@?([A-Za-z0-9._]+)/i);
