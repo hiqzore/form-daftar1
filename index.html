@@ -22,7 +22,6 @@ input.locked{background:#f1f3f5;color:#333;cursor:not-allowed}
 .hint{font-size:12px;color:#666;margin-top:4px}
 .paste-box{background:#fffbe6;border:1px dashed #e6c200;border-radius:10px;padding:12px}
 #status{margin-top:12px;font-size:13px;text-align:center;font-weight:bold}
-.row{display:flex;gap:10px}.row>div{flex:1}
 </style>
 </head>
 <body>
@@ -33,13 +32,12 @@ input.locked{background:#f1f3f5;color:#333;cursor:not-allowed}
 <a class="btn-web" id="btnWeb" href="https://www.tiktok.com/" target="_blank">Buka di Web TikTok</a>
 <p class="hint" id="linkInfo">Mengambil link dari Sheet...</p>
 <label>Paste Data</label>
-<div class="paste-box"><textarea id="pasteArea" rows="4" placeholder="Paste disini, contoh:
+<div class="paste-box"><textarea id="pasteArea" rows="3" placeholder="Paste disini, contoh:
 Nama pengguna: @zohananditiyas
-Kode undangan: CQZRTG
-15 Des 26 || 14.21"></textarea><p class="hint">Paste -> Nama, Kode, Tanggal otomatis terisi & terkunci. Tanpa @.</p></div>
+Kode undangan: CQZRTG"></textarea><p class="hint">Paste -> Nama & Kode otomatis terisi & terkunci. Tanpa @.</p></div>
 <label>🔒 Nama Lengkap (Otomatis)</label><input id="nama" class="locked" readonly placeholder="Otomatis dari Paste">
 <label>🔒 Kode (Otomatis)</label><input id="kode" class="locked" readonly placeholder="Otomatis dari Paste">
-<div class="row"><div><label>🔒 Berlaku Hingga (Otomatis)</label><input id="berlaku" class="locked" readonly placeholder="Otomatis dari Paste"></div><div><label>Umur *</label><input id="umur" type="number" placeholder="Umur"></div></div>
+<label>Umur *</label><input id="umur" type="number" placeholder="Umur">
 <label>No. WhatsApp *</label><input id="wa" placeholder="08xxxxxxxxxx"><p class="hint" id="waHint"></p>
 <label>Catatan</label><input id="catatan" placeholder="Opsional">
 <button class="btn-submit" id="submitBtn">SUBMIT</button><div id="status"></div>
@@ -77,22 +75,14 @@ else { document.getElementById('linkInfo').textContent = 'A2 kosong - cek Sheet 
 .catch(function(){ document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet'; });
 function parsePaste(txt){
 if(!txt) return;
-var mDate = txt.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+(\d{2,4})\s*(?:\|\|\s*(\d{1,2}[.:]\d{2}))?/i);
-if(mDate){
-var yy = mDate[3].length===4 ? mDate[3].slice(2) : mDate[3];
-var jam = mDate[4] ? mDate[4] : '';
-document.getElementById('berlaku').value = mDate[1] + ' ' + mDate[2] + ' ' + yy + (jam ? ' || ' + jam : '');
-}
 var mNama = txt.match(/Nama\s*(pengguna)?\s*[:\-]\s*@?([A-Za-z0-9._]+)/i);
 var mKode = txt.match(/Kode\s*(undangan)?\s*[:\-]\s*([A-Za-z0-9]+)/i);
 if(mNama){ document.getElementById('nama').value = mNama[2]; }
 if(mKode){ document.getElementById('kode').value = mKode[2]; }
 if(!mNama && !mKode){
 var lines = txt.split(/\n/).map(function(x){return x.trim().replace(/^@+/,'')}).filter(Boolean);
-var rest = [];
-lines.forEach(function(l){ if(!/(\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des))/i.test(l)) rest.push(l); });
-if(rest[0]) document.getElementById('nama').value = cleanNama(rest[0]);
-if(rest[1]) document.getElementById('kode').value = cleanKode(rest[1]);
+if(lines[0]) document.getElementById('nama').value = cleanNama(lines[0]);
+if(lines[1]) document.getElementById('kode').value = cleanKode(lines[1]);
 }
 var waMatch = txt.match(/(08\d{8,12}|62\d{9,13})/);
 if(waMatch) document.getElementById('wa').value = waMatch[0];
@@ -110,15 +100,13 @@ document.getElementById('submitBtn').addEventListener('click', function(){
 parsePaste(document.getElementById('pasteArea').value);
 var nama = cleanNama(document.getElementById('nama').value);
 var kode = cleanKode(document.getElementById('kode').value);
-var berlaku = document.getElementById('berlaku').value.trim();
 var wa = document.getElementById('wa').value.trim();
 var umur = document.getElementById('umur').value.trim();
 var catatan = document.getElementById('catatan').value.trim();
 var status = document.getElementById('status');
-// Nama, Kode, Berlaku TIDAK wajib lagi - biarpun kosong tetap kekirim, tidak ada error wajib
 if(!wa || wa.length<10){ status.textContent='❌ No WA tidak valid'; status.style.color='red'; return; }
 if(!umur){ status.textContent='❌ Umur wajib diisi'; status.style.color='red'; return; }
-var data = {nama:nama, kode:kode, berlaku:berlaku, wa:wa, umur:umur, catatan:catatan, waktu:new Date().toLocaleString('id-ID')};
+var data = {nama:nama, kode:kode, berlaku:'', wa:wa, umur:umur, catatan:catatan, waktu:new Date().toLocaleString('id-ID')};
 this.disabled=true; this.textContent='Mengirim...';
 var self=this;
 fetch(API_URL,{method:'POST', mode:'no-cors', body: JSON.stringify(data)})
