@@ -56,7 +56,14 @@ var isAndroid = /Android/i.test(navigator.userAgent);
 var isIOS = /iPhone|iPad/i.test(navigator.userAgent);
 if(isAndroid){
 var clean = url.replace(/^https?:\/\//,'');
-btnApp.href = 'intent://' + clean + '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+var code = clean.split('/').filter(Boolean).pop();
+btnApp.href = 'intent://' + clean + '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;component=com.zhiliaoapp.musically/com.ss.android.ugc.aweme.main.MainActivity;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+btnApp.onclick = function(e){
+e.preventDefault();
+window.location.href = 'snssdk1128://aweme/detail/' + code;
+setTimeout(function(){ window.location.href = btnApp.href; }, 800);
+return false;
+};
 } else if(isIOS){
 if(url.indexOf('tiktok.com') > -1){
 btnApp.href = url.replace('https://www.tiktok.com','tiktok://').replace('https://vt.tiktok.com','tiktok://');
