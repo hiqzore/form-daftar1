@@ -1,97 +1,137 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Form 1 - New Host</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1 - TikTok</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Times New Roman',Times,serif}
-  body{background:#fff;color:#111;padding:14px}
-  .wrap{max-width:520px;margin:0 auto}
-  .kartu{border:18px solid #0d5fc0;border-radius:16px;overflow:hidden;background:#fff}
-  .kartu-head{height:64px;padding:0 14px;background:#0d5fc0;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
-  .kartu-head b{font-size:19px;line-height:1.1}
-  .kartu-body{padding:14px}
-  .btn-tiktok{display:block;width:100%;background:#FF3B30;color:#fff;border:0;border-radius:99px;padding:12px;font-weight:900;font-size:15px;cursor:pointer;text-align:center;text-decoration:none}
-  .panduan{border:1px solid #0d5fc0;border-radius:10px;padding:10px;font-size:13px;line-height:1.5;background:#EAF2FF}
-  .panduan b{color:#0d5fc0}
-  .panduan ol{padding-left:18px;margin-top:4px}
-  .field{margin-bottom:12px}
-  .field label{display:block;font-size:12px;font-weight:800;margin-bottom:4px;color:#0d5fc0}
-  .field input,.field textarea{width:100%;padding:10px;border:1px solid #0d5fc0;border-radius:10px;font-size:14px;outline:none;background:#fff;color:#111}
-  .field input.terisi-otomatis{background:#EAF2FF;border-color:#16A34A}
-  .field small{display:block;font-size:11px;color:#64748B;margin-top:3px}
-  .field small.err{color:#FF3B30;font-weight:800}
-  .field small.ok{color:#16A34A;font-weight:800}
-  .btn{border:0;border-radius:99px;padding:11px 14px;font-weight:900;cursor:pointer;font-size:14px;width:100%}
-  .btn-biru{background:#0d5fc0;color:#fff}
-  .btn-biru:disabled{background:#94A3B8}
-  .toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#16A34A;color:#fff;padding:14px 22px;border-radius:14px;font-weight:900;font-size:16px;z-index:9999;display:none;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center}
-  .toast.buka{display:block}
-  .toast.gagal{background:#FF3B30}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f0f2f5;padding:12px}
+.card{max-width:480px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.header{background:#1877f2;color:#fff;padding:20px;text-align:center}
+.header h2{margin:0;font-size:22px}
+.header p{margin:6px 0 0;font-size:13px;opacity:.9}
+.body{padding:18px}
+label{font-weight:bold;font-size:13px;display:block;margin:14px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:#1877f2}
+.btn-tiktok{display:block;text-align:center;background:#000;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px}
+.btn-web{display:block;text-align:center;background:#fff;color:#000;padding:11px;border-radius:10px;text-decoration:none;font-size:13px;border:1px solid #ddd;margin-top:8px}
+.btn-submit{width:100%;background:#1877f2;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:18px;cursor:pointer}
+.hint{font-size:12px;color:#666;margin-top:4px}
+.paste-box{background:#fffbe6;border:1px dashed #e6c200;border-radius:10px;padding:12px}
+#status{margin-top:12px;font-size:13px;text-align:center;font-weight:bold}
+.ok{color:green}.err{color:red}
+.row{display:flex;gap:10px}.row>div{flex:1}
 </style>
 </head>
 <body>
-<div class="toast" id="toast"></div>
-<div class="wrap">
-  <div class="kartu">
-    <div class="kartu-head"><b>Form 1 - New Host<br>Talent Scout Team</b></div>
-    <div class="kartu-body">
-      <a class="btn-tiktok" id="btnTikTok" href="https://www.tiktok.com/t/ZSsVLYy17/" target="_blank">📱 Buka TikTok - Ambil Kode Undangan</a>
-      <div style="height:10px"></div>
-      <div class="panduan"><b>Cara Ambil Kode:</b><ol><li>Klik tombol merah di atas, TikTok kebuka otomatis</li><li>Klik <b>Get your invitation code</b></li><li>Klik tulisan biru <b>kode undangan</b> di bagian nomor 2</li><li>Klik <b>Salin kode</b> sampai muncul <b>Disalin</b></li><li>Paste ke bawah ini, 3 kolom langsung terisi otomatis</li></ol></div>
-      <div style="height:12px"></div>
-      <div class="field"><label>Tempel Hasil Salinan Dari TikTok *</label><textarea id="tempel" rows="3" placeholder="Paste di sini hasil Salin dari TikTok. Contoh:&#10;zohananditiyas&#10;CQZRTG&#10;Valid hingga 15 Desember 2026 14.21"></textarea><small id="infoTempel">Paste di sini, Nama + Kode + Berlaku Hingga akan terisi otomatis di bawah.</small></div>
-      <div class="field"><label>Nama Pengguna (tanpa @) *</label><input id="fNama" placeholder="Otomatis dari paste di atas"><small>Akan terisi otomatis dari paste. Tanpa @.</small></div>
-      <div class="field"><label>Kode Undangan *</label><input id="fKode" placeholder="Otomatis dari paste di atas" style="text-transform:uppercase"><small>Akan terisi otomatis dari paste.</small></div>
-      <div class="field"><label>Berlaku Hingga *</label><input id="fBerlaku" placeholder="Contoh: 15 Des 26 || 14.21"><small>Akan terisi otomatis dari paste, format 15 Des 26 || 14.21</small></div>
-      <div class="field"><label>Nomer WA *</label><input id="fWA" placeholder="Contoh: 6281234567890" inputmode="numeric"><small id="infoWA">Wajib depannya 628... Boleh ketik 08... / +62..., nanti otomatis jadi 628...</small></div>
-      <div class="field"><label>Umur *</label><input id="fUmur" placeholder="Contoh: 19" inputmode="numeric"><small>Minimal 17 tahun ke atas.</small></div>
-      <div class="field"><label>Kota Asal *</label><input id="fKota" placeholder="Contoh: Tanjung"><small>Bebas ketik.</small></div>
-      <button class="btn btn-biru" id="btnSubmit">Submit</button>
-      <div style="height:6px"></div>
-      <small style="text-align:center;display:block;color:#64748B">Setelah Submit, data masuk Spreadsheet. Sampai sini STOP.</small>
-    </div>
-  </div>
+<div class="card">
+<div class="header"><h2>FORM 1</h2><p>Isi data sesuai TikTok - Paste otomatis</p></div>
+<div class="body">
+<a class="btn-tiktok" id="btnApp" href="#">▶ BUKA APLIKASI TIKTOK</a>
+<a class="btn-web" href="https://www.tiktok.com/" target="_blank">Buka di Web TikTok (jika tidak ada aplikasi)</a>
+<p class="hint">Tombol hitam langsung masuk aplikasi, tidak perlu login ulang di Chrome.</p>
+<label>Paste Data (dari TikTok / WA)</label>
+<div class="paste-box">
+<textarea id="pasteArea" rows="4" placeholder="Paste disini, contoh:
+Rina
+KODE123
+15 Des 26 || 14.21"></textarea>
+<p class="hint">Paste -> Nama, Kode, Tanggal otomatis terisi. Tanpa @.</p>
+</div>
+<label>Nama Lengkap</label>
+<input id="nama" placeholder="Nama tanpa @">
+<label>Kode</label>
+<input id="kode" placeholder="Kode">
+<div class="row">
+<div>
+<label>Berlaku Hingga</label>
+<input id="berlaku" placeholder="15 Des 26 || 14.21">
+</div>
+<div>
+<label>Umur</label>
+<input id="umur" type="number" placeholder="Umur">
+</div>
+</div>
+<label>No. WhatsApp</label>
+<input id="wa" placeholder="08xxxxxxxxxx">
+<p class="hint" id="waHint"></p>
+<label>Catatan</label>
+<input id="catatan" placeholder="Opsional">
+<button class="btn-submit" id="submitBtn">SUBMIT</button>
+<div id="status"></div>
+</div>
 </div>
 <script>
-  // GANTI NANTI KALAU UDAH ADA LINK API DARI APPS SCRIPT
-  var API_URL = '';
-  function $id(id){ return document.getElementById(id); }
-  function toast(msg, gagal){ var t=$id('toast'); t.textContent=msg; t.className='toast buka'+(gagal?' gagal':''); setTimeout(function(){ t.className='toast'; },2200); }
-  function tandaiTerisi(el){ if(el.value.trim()){ el.classList.add('terisi-otomatis'); setTimeout(function(){ el.classList.remove('terisi-otomatis'); },1500); } }
-  function normalisasiWA(v){ var s=String(v||'').replace(/[^0-9]/g,''); if(!s) return ''; if(s.indexOf('628')===0) return s; if(s.indexOf('62')===0) return s; if(s.indexOf('0')===0) return '62'+s.slice(1); if(s.indexOf('8')===0) return '62'+s; return s; }
-  function formatBerlaku(text){ var m=String(text||'').match(/([0-9]{1,2})\s+([A-Za-z]+)\s+([0-9]{2,4})(?:\s+([0-9]{1,2})[.:]([0-9]{2}))?/); if(!m) return String(text||'').trim(); var tgl=m[1]; var blnRaw=m[2].toLowerCase(); var thnFull=m[3]; var jam=m[4]||''; var menit=m[5]||''; var mapBulan={januari:'Jan',jan:'Jan',january:'Jan',februari:'Feb',feb:'Feb',february:'Feb',maret:'Mar',mar:'Mar',march:'Mar',april:'Apr',apr:'Apr',mei:'Mei',may:'Mei',juni:'Jun',jun:'Jun',june:'Jun',juli:'Jul',jul:'Jul',july:'Jul',agustus:'Agu',agu:'Agu',august:'Agu',aug:'Agu',september:'Sep',sep:'Sep',sept:'Sep',oktober:'Okt',okt:'Okt',october:'Okt',oct:'Okt',november:'Nov',nov:'Nov',desember:'Des',des:'Des',december:'Des',dec:'Des'}; var bln=mapBulan[blnRaw]||m[2]; var thn=thnFull.length===4?thnFull.slice(2):thnFull; if(jam) return tgl+' '+bln+' '+thn+' || '+String(jam).padStart(2,'0')+'.'+menit; return tgl+' '+bln+' '+thn; }
-  // Load link dari API kalau ada, kalau belum ada pakai link cadangan
-  if(API_URL){
-    fetch(API_URL+'?action=getLink').then(function(r){ return r.json(); }).then(function(res){ if(res && res.ok && res.link) $id('btnTikTok').href=res.link; }).catch(function(){});
-  }
-  $id('tempel').addEventListener('input', function(){
-    var txt=this.value||''; if(!txt.trim()) return; var info=$id('infoTempel');
-    var mNama=txt.match(/@([A-Za-z0-9._]{2,})/);
-    if(mNama){ $id('fNama').value=mNama[1].replace('@',''); tandaiTerisi($id('fNama')); }
-    else { var baris=txt.split(/\n/).map(function(b){ return b.trim(); }).filter(function(b){ return b; }); for(var i=0;i<baris.length;i++){ var b=baris[i]; if(/^[A-Z0-9]{5,8}$/.test(b)) continue; if(/Valid|Berlaku|hingga|Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember|Disalin|Salin|Kode|Undangan/i.test(b)) continue; $id('fNama').value=b.replace('@','').replace(/\s+/g,''); tandaiTerisi($id('fNama')); break; } }
-    var mBerlaku=txt.match(/(?:Valid|Berlaku)\s*(?:hingga|s\/d|sampai)?\s*:?\s*([0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4}(?:\s+[0-9]{1,2}[.:][0-9]{2})?)/i);
-    if(mBerlaku){ $id('fBerlaku').value=formatBerlaku(mBerlaku[1]); tandaiTerisi($id('fBerlaku')); }
-    else { var mTgl=txt.match(/([0-9]{1,2}\s+(?:Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember|Jan|Feb|Mar|Apr|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+[0-9]{4}(?:\s+[0-9]{1,2}[.:][0-9]{2})?)/i); if(mTgl){ $id('fBerlaku').value=formatBerlaku(mTgl[1]); tandaiTerisi($id('fBerlaku')); } }
-    var sisa=txt.replace(/@[A-Za-z0-9._]+/g,' ').replace(/(?:Valid|Berlaku)[^\n]*/gi,' ').replace(/[0-9]{1,2}\s+[A-Za-z]+\s+[0-9]{4}[^\n]*/g,' ').replace(/Nama Pengguna|Kode Undangan|Kode|Pengguna|Undangan|Disalin|Salin/gi,' ');
-    var mKode=sisa.match(/\b[A-Z0-9]{5,8}\b/); if(mKode){ $id('fKode').value=mKode[0].toUpperCase(); tandaiTerisi($id('fKode')); }
-    var terisi=[]; if($id('fNama').value) terisi.push('Nama'); if($id('fKode').value) terisi.push('Kode'); if($id('fBerlaku').value) terisi.push('Berlaku Hingga');
-    if(terisi.length){ info.textContent='✓ Terisi otomatis: '+terisi.join(' + '); info.className='ok'; } else { info.textContent='Belum kebaca, coba paste lagi atau isi manual di bawah.'; info.className='err'; }
-  });
-  $id('fNama').addEventListener('input', function(){ this.value=this.value.replace('@','').trim(); });
-  $id('fKode').addEventListener('input', function(){ this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,''); });
-  $id('fBerlaku').addEventListener('blur', function(){ if(this.value.trim()){ this.value=formatBerlaku(this.value); } });
-  $id('fWA').addEventListener('blur', function(){ var n=normalisasiWA(this.value); if(n) this.value=n; var info=$id('infoWA'); if(n && n.indexOf('628')!==0){ info.textContent='Nomer WA harus depannya 628...'; info.className='err'; } else { info.textContent='Wajib depannya 628... Boleh ketik 08... / +62..., nanti otomatis jadi 628...'; info.className=''; } });
-  $id('fUmur').addEventListener('input', function(){ this.value=this.value.replace(/[^0-9]/g,''); });
-  $id('btnSubmit').addEventListener('click', function(){
-    var nama=$id('fNama').value.trim().replace('@',''); var kode=$id('fKode').value.trim().toUpperCase(); var berlaku=$id('fBerlaku').value.trim(); var wa=normalisasiWA($id('fWA').value); var umur=parseInt($id('fUmur').value,10); var kota=$id('fKota').value.trim();
-    if(!nama){ toast('Nama Pengguna kosong',true); return; } if(!kode){ toast('Kode Undangan kosong',true); return; } if(!berlaku){ toast('Berlaku Hingga kosong',true); return; } if(!wa){ toast('Nomer WA kosong',true); return; } if(wa.indexOf('628')!==0){ toast('Nomer WA harus depannya 628...',true); return; } if(wa.length<10){ toast('Nomer WA terlalu pendek',true); return; } if(isNaN(umur)){ toast('Umur kosong',true); return; } if(umur<17){ toast('Maaf, Umur minimal 17 tahun',true); return; } if(!kota){ toast('Kota Asal kosong',true); return; }
-    var data={nama:nama,kode:kode,berlaku:berlaku,wa:wa,umur:umur,kota:kota};
-    if(!API_URL){ console.log('DATA FORM 1:',data); toast('✓ Preview: Data Valid (API belum dipasang)'); return; }
-    this.disabled=true; this.textContent='Mengirim...'; var btn=this;
-    fetch(API_URL,{method:'POST',body:JSON.stringify(data)}).then(function(r){ return r.json(); }).then(function(res){ if(!res||!res.ok){ toast(res&&res.error?res.error:'Gagal simpan',true); btn.disabled=false; btn.textContent='Submit'; return; } toast('✓ Berhasil Terkirim'); ['tempel','fNama','fKode','fBerlaku','fWA','fUmur','fKota'].forEach(function(id){ $id(id).value=''; }); btn.disabled=false; btn.textContent='Submit'; }).catch(function(e){ toast('Gagal: '+e,true); btn.disabled=false; btn.textContent='Submit'; });
-  });
+var API_URL = '';
+var btnApp = document.getElementById('btnApp');
+var isAndroid = /Android/i.test(navigator.userAgent);
+var isIOS = /iPhone|iPad/i.test(navigator.userAgent);
+if(isAndroid){
+btnApp.href = 'intent://#Intent;scheme=snssdk1128;package=com.zhiliaoapp.musically;S.browser_fallback_url=https%3A%2F%2Fwww.tiktok.com%2F;end';
+} else if(isIOS){
+btnApp.href = 'tiktok://';
+} else {
+btnApp.href = 'https://www.tiktok.com/';
+}
+document.getElementById('pasteArea').addEventListener('input', function(){
+var txt = this.value;
+if(!txt) return;
+var lines = txt.split(/\n/).map(function(s){return s.trim().replace(/^@+/,'')}).filter(Boolean);
+var dateRe = /(\d{1,2}\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+\d{2,4}.*)/i;
+var dateLine = '';
+var rest = [];
+lines.forEach(function(l){
+if(dateRe.test(l) && !dateLine){ dateLine = l; }
+else rest.push(l);
+});
+if(dateLine){
+var m = dateLine.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\s+(\d{2,4})\s*(?:\|\|\s*(\d{1,2}[.:]\d{2}))?/i);
+if(m){
+var yy = m[3].length===4 ? m[3].slice(2) : m[3];
+var jam = m[4] ? m[4] : '';
+document.getElementById('berlaku').value = m[1] + ' ' + m[2] + ' ' + yy + (jam ? ' || ' + jam : '');
+} else {
+document.getElementById('berlaku').value = dateLine;
+}
+}
+if(rest[0]) document.getElementById('nama').value = rest[0];
+if(rest[1]) document.getElementById('kode').value = rest[1];
+var waMatch = txt.match(/(08\d{8,12}|62\d{9,13})/);
+if(waMatch) document.getElementById('wa').value = waMatch[0];
+});
+document.getElementById('wa').addEventListener('input', function(){
+var v = this.value.replace(/\D/g,'');
+var hint = document.getElementById('waHint');
+if(v && !v.startsWith('08') && !v.startsWith('62')){ hint.textContent='⚠️ WA harus diawali 08'; hint.style.color='red'; }
+else if(v.length>0 && v.length<10){ hint.textContent='WA kurang panjang'; hint.style.color='red'; }
+else if(v.length>=10){ hint.textContent='✓ WA Valid'; hint.style.color='green'; }
+else hint.textContent='';
+});
+document.getElementById('submitBtn').addEventListener('click', function(){
+var nama = document.getElementById('nama').value.trim().replace(/^@+/,'');
+var kode = document.getElementById('kode').value.trim();
+var berlaku = document.getElementById('berlaku').value.trim();
+var wa = document.getElementById('wa').value.trim();
+var umur = document.getElementById('umur').value.trim();
+var catatan = document.getElementById('catatan').value.trim();
+var status = document.getElementById('status');
+if(!nama || !kode || !berlaku){ status.textContent='❌ Nama, Kode, Berlaku Hingga wajib diisi'; status.style.color='red'; return; }
+if(!wa || wa.length<10){ status.textContent='❌ No WA tidak valid'; status.style.color='red'; return; }
+if(!umur){ status.textContent='❌ Umur wajib diisi'; status.style.color='red'; return; }
+var data = {nama:nama, kode:kode, berlaku:berlaku, wa:wa, umur:umur, catatan:catatan, waktu:new Date().toLocaleString('id-ID')};
+if(!API_URL){
+status.textContent='✓ Preview: Data Valid (API belum dipasang)'; status.style.color='green';
+alert('PREVIEW:\nNama: '+nama+'\nKode: '+kode+'\nBerlaku: '+berlaku+'\nWA: '+wa+'\nUmur: '+umur);
+return;
+}
+this.disabled=true; this.textContent='Mengirim...';
+var self=this;
+fetch(API_URL,{method:'POST', body: JSON.stringify(data)})
+.then(function(){ status.textContent='✓ Berhasil Terkirim ke Sheet!'; status.style.color='green'; self.disabled=false; self.textContent='SUBMIT'; })
+.catch(function(){ status.textContent='❌ Gagal kirim'; status.style.color='red'; self.disabled=false; self.textContent='SUBMIT'; });
+});
 </script>
 </body>
 </html>
