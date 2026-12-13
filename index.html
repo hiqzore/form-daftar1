@@ -45,6 +45,7 @@ Kode undangan: CQZRTG
 </div></div>
 <script>
 var API_URL = 'https://script.google.com/macros/s/AKfycbwngf_RsP4R_WDhc9JQdSS8yMuVJ6dDcuLQ-rsx3kuNAV1XC8PZd3J8-DyqJwaZxUq8/exec';
+var SHEET_ID = '10HdBnjrW9OB0TiCqN8g13AFxGxmdwAYV0ksc8-k0cko';
 var btnApp = document.getElementById('btnApp');
 var btnWeb = document.getElementById('btnWeb');
 function cleanNama(v){ return v.trim().replace(/^(Nama\s*(pengguna)?\s*[:\-]\s*)/i,'').replace(/^@+/,'').trim(); }
@@ -60,14 +61,20 @@ btnApp.onclick = function(e){ e.preventDefault(); window.location.href = 'snssdk
 } else { btnApp.href = url; }
 document.getElementById('linkInfo').textContent = 'Link aktif dari Sheet: ' + url;
 }
-function onLinkData(d){
-if(d && d.link && d.link.indexOf('http') > -1){ setTikTokButton(d.link.trim()); }
-else { document.getElementById('linkInfo').textContent = 'A2 kosong'; }
+// AMBIL LINK PAKAI CSV - TIDAK PAKAI APPS SCRIPT
+fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=0&v=' + Date.now())
+.then(function(r){ return r.text(); })
+.then(function(t){
+var lines = t.split('\n');
+var link = '';
+for(var i=0;i<lines.length;i++){
+var m = lines[i].match(/https?:\/\/[^\s",]+/);
+if(m){ link = m[0].replace(/["\r]/g,''); break; }
 }
-var s = document.createElement('script');
-s.src = API_URL + '?callback=onLinkData&v=' + Date.now();
-s.onerror = function(){ document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet'; };
-document.head.appendChild(s);
+if(link){ setTikTokButton(link); }
+else { document.getElementById('linkInfo').textContent = 'A2 kosong - cek Sheet Link'; }
+})
+.catch(function(){ document.getElementById('linkInfo').textContent = 'Gagal ambil Sheet'; });
 document.getElementById('pasteArea').addEventListener('input', function(){
 var txt = this.value;
 if(!txt) return;
