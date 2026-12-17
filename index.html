@@ -60,7 +60,7 @@ input.locked{background:#f1f3f5;color:#333;cursor:not-allowed}
 <div class="paste-box"><textarea id="pasteArea" rows="4" placeholder=""></textarea></div>
 <label>🔒 Username</label><input id="nama" class="locked" readonly placeholder="">
 <label>🔒 Kode</label><input id="kode" class="locked" readonly placeholder="">
-<label>Umur *</label><input id="umur" type="number" placeholder="Umur">
+<label>Umur *</label><input id="umur" type="text" placeholder="Umur">
 <label>No. WhatsApp *</label><input id="wa" placeholder="628xxxxxxxxxx" inputmode="numeric"><p class="hint" id="waHint"></p>
 <label>Catatan</label><input id="catatan" placeholder="Opsional">
 <button class="btn-submit" id="submitBtn">SUBMIT</button><div id="status"></div>
@@ -80,6 +80,10 @@ bc.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=http
 }
 function cleanNama(v){ return v.trim().replace(/^(Nama\s*(pengguna)?\s*[:\-]\s*)/i,'').replace(/^@+/,'').trim(); }
 function cleanKode(v){ return v.trim().replace(/^(Kode\s*(undangan)?\s*[:\-]\s*)/i,'').trim(); }
+function cleanUmur(v){
+var m = String(v).match(/\d+/);
+return m ? m[0].slice(0,2) : '';
+}
 function normWA(v){
 v = v.replace(/\D/g,'');
 if(v.startsWith('0')){ v = '62' + v.slice(1); }
@@ -163,7 +167,7 @@ var nama = cleanNama(document.getElementById('nama').value);
 var kode = cleanKode(document.getElementById('kode').value);
 var wa = normWA(document.getElementById('wa').value.trim());
 document.getElementById('wa').value = wa;
-var umur = document.getElementById('umur').value.trim();
+var umur = cleanUmur(document.getElementById('umur').value);
 var catatan = document.getElementById('catatan').value.trim();
 var status = document.getElementById('status');
 if(!wa || wa.length<11){ status.textContent='❌ No WA tidak valid'; status.style.color='red'; return; }
