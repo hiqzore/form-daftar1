@@ -79,7 +79,7 @@ if(v && !v.startsWith('62')){ v = '62' + v; }
 return v;
 }
 function showSuccess(){ document.getElementById('successOverlay').classList.add('show'); }
-function setTikTokButton(url){
+function setTikTokButton(url, longUrl){
 var ua = navigator.userAgent;
 var isAndroid = /Android/i.test(ua);
 var isIOS = /iPhone|iPad|iPod/i.test(ua);
@@ -90,7 +90,9 @@ var code = clean.split('/').filter(Boolean).pop();
 btnApp.href = 'intent://' + clean + '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;component=com.zhiliaoapp.musically/com.ss.android.ugc.aweme.main.MainActivity;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
 btnApp.onclick = function(e){ e.preventDefault(); window.location.href = 'snssdk1128://aweme/detail/' + code; setTimeout(function(){ window.location.href = btnApp.href; }, 800); return false; };
 } else if(isAndroid){
-btnApp.href = 'intent://webview?url=' + encodeURIComponent(url) + '#Intent;scheme=snssdk1128;package=com.zhiliaoapp.musically;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+var target = longUrl || url;
+var clean = target.replace(/^https?:\/\//,'');
+btnApp.href = 'intent://' + clean + '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=' + encodeURIComponent(target) + ';end';
 btnApp.onclick = null;
 } else if(isIOS){
 btnApp.href = url;
@@ -105,18 +107,18 @@ btnApp.href = url;
 btnApp.onclick = null;
 }
 }
+window.cbLink = function(d){ if(d && d.vt){ setTikTokButton(d.vt, d.long); } };
+var s = document.createElement('script');
+s.src = API_URL + '?action=link&callback=cbLink&t=' + Date.now();
+s.onerror = function(){
 fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=0&v=' + Date.now())
 .then(function(r){ return r.text(); })
 .then(function(t){
-var lines = t.split('\n');
-var link = '';
-for(var i=0;i<lines.length;i++){
-var m = lines[i].match(/https?:\/\/[^\s",]+/);
-if(m){ link = m[0].replace(/["\r]/g,''); break; }
-}
-if(link){ setTikTokButton(link); }
-})
-.catch(function(){});
+var m = t.match(/https?:\/\/[^\s",]+/);
+if(m){ setTikTokButton(m[0].replace(/["\r]/g,''), ''); }
+});
+};
+document.body.appendChild(s);
 function parsePaste(txt){
 if(!txt) return;
 var mNama = txt.match(/@([A-Za-z0-9._]+)/);
