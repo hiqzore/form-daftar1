@@ -85,8 +85,8 @@ var isAndroid = /Android/i.test(ua);
 var isIOS = /iPhone|iPad|iPod/i.test(ua);
 var target = longUrl || url;
 if(isAndroid){
-var clean = target.replace(/^https?:\/\//,'');
-btnApp.href = 'intent://' + clean + '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;package=com.ss.android.ugc.trill;S.browser_fallback_url=' + encodeURIComponent(target) + ';end';
+var clean = url.replace(/^https?:\/\//,'');
+btnApp.href = 'intent://' + clean + '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;package=com.ss.android.ugc.trill;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
 btnApp.onclick = null;
 } else if(isIOS){
 btnApp.href = target;
