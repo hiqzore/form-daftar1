@@ -39,11 +39,8 @@ input.locked{background:#f1f3f5;color:#333;cursor:not-allowed}
 </head>
 <body>
 <div class="card">
-<!-- 1. JUDUL BIRU DI ATAS -->
 <div class="header"><h2>Register Member Management with Hiqzore Group<br>[ Tiktok Live Streaming ]</h2></div>
 <div class="body">
-
-<!-- 2. PANDUAN -->
 <div class="guide">
 <div class="guide-title">📱 CARA DAFTAR - GAMPANG BANGET</div>
 <div class="step"><div class="step-num">1</div><div class="step-text"><b>Klik tombol hitam di bawah</b><br><span class="mini-btn mini-black">▶ BUKA APLIKASI TIKTOK</span></div></div>
@@ -53,11 +50,7 @@ input.locked{background:#f1f3f5;color:#333;cursor:not-allowed}
 <div class="step"><div class="step-num">5</div><div class="step-text"><b>Tempel di bawah sini</b><br>Balik ke sini, tempel di kolom bawah.</div></div>
 <div class="step"><div class="step-num">6</div><div class="step-text"><b>Isi Umur & WA, klik SUBMIT</b></div></div>
 </div>
-
-<!-- 3. KOTAK BUKA APLIKASI TIKTOK -->
 <a class="btn-tiktok" id="btnApp" href="#">▶ BUKA APLIKASI TIKTOK</a>
-
-<!-- 4. FORM -->
 <label>Paste di sini hasil Salin di tiktok tadi</label>
 <div class="paste-box"><textarea id="pasteArea" rows="4" placeholder=""></textarea></div>
 <label>🔒 Username</label><input id="nama" class="locked" readonly placeholder="">
@@ -90,9 +83,8 @@ function setTikTokButton(url){
 var isAndroid = /Android/i.test(navigator.userAgent);
 if(isAndroid){
 var clean = url.replace(/^https?:\/\//,'');
-var code = clean.split('/').filter(Boolean).pop();
-btnApp.href = 'intent://' + clean + '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;component=com.zhiliaoapp.musically/com.ss.android.ugc.aweme.main.MainActivity;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
-btnApp.onclick = function(e){ e.preventDefault(); window.location.href = 'snssdk1128://aweme/detail/' + code; setTimeout(function(){ window.location.href = btnApp.href; }, 800); return false; };
+btnApp.href = 'intent://' + clean + '#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+btnApp.onclick = null;
 } else { btnApp.href = url; }
 }
 fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=0&v=' + Date.now())
